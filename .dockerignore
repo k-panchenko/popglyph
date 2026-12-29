@@ -1,0 +1,8 @@
+**
+!backend
+!backend/app/**
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/tests/**
+!shared/**
+**/__pycache__

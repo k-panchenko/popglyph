@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "Animation": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "pulse",
+            "shake",
+            "bounce",
+            "rainbow",
+            "glow",
+            "fade"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "duration": {
+          "maximum": 3,
+          "minimum": 0.5,
+          "multipleOf": 0.1,
+          "title": "Duration",
+          "type": "number"
+        },
+        "fps": {
+          "maximum": 30,
+          "minimum": 10,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "intensity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Intensity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "duration",
+        "fps",
+        "intensity"
+      ],
+      "title": "Animation",
+      "type": "object"
+    },
+    "Shadow": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "Shadow",
+      "type": "object"
+    },
+    "Stroke": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "width": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "color": {
+          "pattern": "^#[a-fA-F0-9]{6}$",
+          "title": "Color",
+          "type": "string"
+        }
+      },
+      "required": [
+        "enabled",
+        "width",
+        "color"
+      ],
+      "title": "Stroke",
+      "type": "object"
+    },
+    "Style": {
+      "additionalProperties": false,
+      "properties": {
+        "font": {
+          "enum": [
+            "default-bold",
+            "rubik"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "uppercase": {
+          "title": "Uppercase",
+          "type": "boolean"
+        },
+        "color": {
+          "pattern": "^#[a-fA-F0-9]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "stroke": {
+          "$ref": "#/$defs/Stroke"
+        },
+        "shadow": {
+          "$ref": "#/$defs/Shadow"
+        },
+        "padding": {
+          "maximum": 14,
+          "minimum": 0,
+          "title": "Padding",
+          "type": "integer"
+        },
+        "glow": {
+          "default": false,
+          "title": "Glow",
+          "type": "boolean"
+        },
+        "gradient": {
+          "default": false,
+          "title": "Gradient",
+          "type": "boolean"
+        },
+        "endColor": {
+          "default": "#ff428a",
+          "pattern": "^#[a-fA-F0-9]{6}$",
+          "title": "Endcolor",
+          "type": "string"
+        },
+        "x": {
+          "default": "center",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "title": "X",
+          "type": "string"
+        },
+        "y": {
+          "default": "center",
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ],
+          "title": "Y",
+          "type": "string"
+        }
+      },
+      "required": [
+        "font",
+        "uppercase",
+        "color",
+        "stroke",
+        "shadow",
+        "padding"
+      ],
+      "title": "Style",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "action": {
+      "const": "generate_emoji_pack",
+      "title": "Action",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "style": {
+      "$ref": "#/$defs/Style"
+    },
+    "animation": {
+      "$ref": "#/$defs/Animation"
+    }
+  },
+  "required": [
+    "version",
+    "action",
+    "text",
+    "style",
+    "animation"
+  ],
+  "title": "Request",
+  "type": "object"
+}
