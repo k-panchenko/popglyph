@@ -22,7 +22,7 @@ const { default: message } = await import("../tgcloud/handlers/message.js");
 const { default: task } = await import("../tgcloud/tasks/publish.js");
 const json = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const example = json("../backend/tests/example.json");
+const example = json("./example.json");
 const { style } = parse(JSON.stringify(example));
 
 test("v1 schema, validation, normalization and byte limit", () => {

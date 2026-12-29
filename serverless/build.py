@@ -1,12 +1,10 @@
-"""Generate self-contained V8 modules from the same assets as the Python bot."""
+"""Generate self-contained V8 modules from fonts, the request schema and bot translations."""
 
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["fonttools==4.69.1"]
 # ///
 import json
-import runpy
-from dataclasses import asdict
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
@@ -53,7 +51,4 @@ alphabets = json.loads((SHARED / "glyphs.json").read_text())
 for name, key in [("russo", "default-bold"), ("rubik", "rubik")]:
     export(name, outlines(SHARED / "fonts" / f"{name}.ttf", alphabets[key]))
 export("contract", json.loads((SHARED / "schemas/request.json").read_text()))
-
-# Reuse the bot's localized strings without importing its runtime dependencies.
-messages = runpy.run_path(str(ROOT / "backend/app/i18n.py"))["MESSAGES"]
-export("messages", {lang: asdict(value) for lang, value in messages.items()})
+export("messages", json.loads((ROOT / "serverless/messages.json").read_text()))

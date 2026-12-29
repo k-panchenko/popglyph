@@ -23,18 +23,11 @@ Direct browser links open in preview mode. Publishing uses [Telegram's keyboard 
 
 The editor and bot support **English, Russian and Ukrainian**, with English as the default. The editor remembers your language and style on this device. Changing languages keeps your current text.
 
-## Choose a deployment
+## How PopGlyph runs
 
-| | Telegram Serverless · default | Docker · self-hosted |
-| --- | --- | --- |
-| Output | Static PNG | Static PNG and animated VP9 WebM |
-| Editor | [Telegram hosting](https://app9027034853.tgcloud.ai/) | [GitHub Pages](https://k-panchenko.github.io/popglyph/) |
-| Bot | JavaScript in Telegram's V8 runtime | Python, aiogram and long polling |
-| Rendering | Bundled glyph outlines, 3× supersampling | Pillow, 4× supersampling, FFmpeg |
-| Storage | Telegram KV | SQLite and files on a persistent volume |
-| Access | Private chats, open to all users | Optional Telegram ID allowlist |
+The [Mini App](frontend/src/) and [bot](tgcloud/) run on Telegram Serverless. Telegram delivers private chat updates to JavaScript handlers. A background task renders transparent PNGs from bundled glyph outlines with 3× supersampling. Telegram KV stores publication progress so interrupted jobs can resume.
 
-**Use separate bots for the two deployments.** Telegram manages the Serverless webhook. The [Docker guide](docs/docker.md) covers polling, animations, local development and GitHub Pages setup.
+The [GitHub Pages demo](https://k-panchenko.github.io/popglyph/) also previews animations in the browser. The hosted bot publishes static emoji only.
 
 ## Deploy to Telegram Serverless
 

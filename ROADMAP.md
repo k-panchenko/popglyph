@@ -10,7 +10,7 @@ These are proposed improvements. The [README](README.md) describes the features 
 
 ## Rendering and editing
 
-- [ ] Compare Canvas, V8 and Pillow output against the same multilingual fixtures in CI.
+- [ ] Compare Canvas and V8 output against the same multilingual fixtures in CI.
 - [ ] Improve readability for long words at chat size and warn about very small letters.
 - [ ] Explore transparent VP9 animation on Serverless. Verify alpha, file size, runtime cost and playback on iOS and Android before enabling it.
 - [ ] Add community presets and fonts with permissive redistribution terms and broad Cyrillic coverage.
