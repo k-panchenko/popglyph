@@ -202,22 +202,19 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
   assert.ok(sent.some((m) => m.text?.includes("Перевіряю «Так»")));
   const done = sent.find((m) => m.text?.includes("100%"));
   assert.match(done.text, /Автор · @test_author/);
-  const [share, bot] = done.reply_markup.inline_keyboard;
-  assert.equal(share[0].text, "↗️ Поділитися набором");
-  const url = new URL(share[0].url);
-  assert.equal(url.origin + url.pathname, "https://t.me/share/url");
-  assert.deepEqual([...url.searchParams], [["url", done.text.split("\n").at(-1)]]);
+  assert.ok(done.text.includes("3/3"));
+  assert.ok(!done.text.includes("t.me/"));
+  const [open, bot] = done.reply_markup.inline_keyboard;
+  assert.deepEqual(open[0], {
+    text: "✨ Відкрити набір",
+    url: "https://t.me/addemoji/" + packs.keys().next().value,
+  });
   assert.deepEqual(bot[0], {
     text: "@DemoBot",
     url: "https://t.me/DemoBot",
   });
   assert.ok(sent.some((m) => m.text?.includes("1/3")));
   assert.ok(sent.some((m) => m.text?.includes("2/3")));
-  assert.ok(
-    sent.some(
-      (m) => m.text?.includes("3/3") && m.text.includes("t.me/addemoji/"),
-    ),
-  );
   assert.equal(photos, 1);
   assert.equal(uploads, 2);
   assert.deepEqual(
@@ -263,10 +260,11 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
   assert.match(mixed.text, /Автор · Іра ✨/);
   const rows = mixed.reply_markup.inline_keyboard;
   assert.equal(rows.length, 3);
-  const links = mixed.text.split("\n").slice(-2);
+  assert.ok(!mixed.text.includes("t.me/"));
+  const names = [...packs.keys()].reverse();
   for (const i of [0, 1]) {
-    assert.equal(rows[i][0].text, "↗️ Поділитися набором " + (i + 1));
-    assert.equal(new URL(rows[i][0].url).searchParams.get("url"), links[i]);
+    assert.equal(rows[i][0].text, "✨ Відкрити набір " + (i + 1));
+    assert.equal(rows[i][0].url, "https://t.me/addemoji/" + names[i]);
   }
   assert.equal(photos, 4);
 });

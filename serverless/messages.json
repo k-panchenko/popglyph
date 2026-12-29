@@ -8,7 +8,7 @@
     "creating": "Creating",
     "done": "Done",
     "author": "Created by",
-    "share": "Share pack",
+    "openPack": "Open pack",
     "preview": "Your emoji in phrase order",
     "failed": "Couldn't finish your request. Try again to reuse any emoji already published.",
     "checking": "Checking"
@@ -22,7 +22,7 @@
     "creating": "Создаю",
     "done": "Готово",
     "author": "Автор",
-    "share": "Поделиться набором",
+    "openPack": "Открыть набор",
     "preview": "Эмодзи в порядке слов во фразе",
     "failed": "Не удалось завершить запрос. Повторите его, уже опубликованные эмодзи сохранятся.",
     "checking": "Проверяю"
@@ -36,7 +36,7 @@
     "creating": "Створюю",
     "done": "Готово",
     "author": "Автор",
-    "share": "Поділитися набором",
+    "openPack": "Відкрити набір",
     "preview": "Емодзі в порядку слів у фразі",
     "failed": "Не вдалося завершити запит. Повторіть його, уже опубліковані емодзі збережуться.",
     "checking": "Перевіряю"
