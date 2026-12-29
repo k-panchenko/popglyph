@@ -5,11 +5,11 @@
     "denied": "Access denied.",
     "invalid": "Invalid settings. Please reopen the editor.",
     "busy": "The bot is busy creating emoji. Please try again shortly.",
-    "creating": "Creating emoji",
-    "published": "Published",
+    "creating": "Creating",
     "done": "Done",
     "preview": "Your emoji in phrase order",
-    "failed": "Couldn't finish your request. Try again to reuse any emoji already published."
+    "failed": "Couldn't finish your request. Try again to reuse any emoji already published.",
+    "checking": "Checking"
   },
   "ru": {
     "create": "Создать эмодзи",
@@ -17,11 +17,11 @@
     "denied": "Доступ закрыт.",
     "invalid": "Неверные настройки. Откройте редактор заново.",
     "busy": "Бот создаёт эмодзи. Попробуйте чуть позже.",
-    "creating": "Создаю эмодзи",
-    "published": "Опубликовано",
+    "creating": "Создаю",
     "done": "Готово",
     "preview": "Эмодзи в порядке слов во фразе",
-    "failed": "Не удалось завершить запрос. Повторите его, уже опубликованные эмодзи сохранятся."
+    "failed": "Не удалось завершить запрос. Повторите его, уже опубликованные эмодзи сохранятся.",
+    "checking": "Проверяю"
   },
   "uk": {
     "create": "Створити емодзі",
@@ -29,10 +29,10 @@
     "denied": "Доступ заборонено.",
     "invalid": "Хибні налаштування. Відкрийте редактор знову.",
     "busy": "Бот створює емодзі. Спробуйте трохи пізніше.",
-    "creating": "Створюю емодзі",
-    "published": "Опубліковано",
+    "creating": "Створюю",
     "done": "Готово",
     "preview": "Емодзі в порядку слів у фразі",
-    "failed": "Не вдалося завершити запит. Повторіть його, уже опубліковані емодзі збережуться."
+    "failed": "Не вдалося завершити запит. Повторіть його, уже опубліковані емодзі збережуться.",
+    "checking": "Перевіряю"
   }
 }

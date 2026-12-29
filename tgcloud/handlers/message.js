@@ -1,6 +1,7 @@
 import { api, kv, tasks } from "sdk";
 import messages from "../lib/messages.js";
 import { parse } from "../lib/request.js";
+import { progress } from "../lib/progress.js";
 
 export default async function (message) {
   const uid = message.from?.id;
@@ -52,7 +53,11 @@ export default async function (message) {
     return;
   }
   try {
-    const status = await send(copy.creating + " · 0/" + request.words.length);
+    const status = await api.sendMessage({
+      chat_id: uid,
+      text: progress(copy, request.words, 0),
+      link_preview_options: { is_disabled: true },
+    });
     await tasks.enqueue("publish", {
       uid,
       token,

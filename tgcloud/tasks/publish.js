@@ -1,6 +1,7 @@
 import { api, kv, tasks, InputFile } from "sdk";
 import messages from "../lib/messages.js";
-import { publish, confirm } from "../lib/publish.js";
+import { publish, confirm, packOwner } from "../lib/publish.js";
+import { progress } from "../lib/progress.js";
 import { preview } from "../lib/render.js";
 
 async function deliver(job, copy) {
@@ -36,9 +37,15 @@ export default async function (job) {
   const ticket = crypto.randomUUID();
   if (!(await kv.compareAndSwap(lock, token, ticket, { ttl: 300 })).ok) return;
   const nextJob = { ...job, token: ticket };
-  const edit = async (text) => {
+  const edit = async (text, reply_markup) => {
     try {
-      await api.editMessageText({ chat_id: uid, message_id: status, text });
+      await api.editMessageText({
+        chat_id: uid,
+        message_id: status,
+        text,
+        link_preview_options: { is_disabled: true },
+        ...(reply_markup && { reply_markup }),
+      });
     } catch (error) {
       if (error.code !== 400 || !/not modified/i.test(error.description))
         throw error;
@@ -62,29 +69,27 @@ export default async function (job) {
           ? items[prior]
           : await publish({ api, kv, InputFile }, uid, word, style);
       if (item.pendingKey) {
+        nextJob.pendingKey = item.pendingKey;
+        // Show the first upload immediately, then keep one edit per word.
+        if (index === 0) await edit(progress(copy, words, index, true));
         await tasks.enqueue(
           "publish",
-          { ...nextJob, pendingKey: item.pendingKey, attempt: 0 },
+          { ...nextJob, attempt: 0 },
           { delay: 1 },
         );
         return;
       }
       const next = [...items, item];
+      const summary = progress(copy, words, next.length);
       if (next.length === words.length) {
         const links = [
           ...new Set(next.map((i) => "https://t.me/addemoji/" + i.name)),
         ];
-        await edit(
-          copy.done +
-            " · " +
-            next.length +
-            "/" +
-            words.length +
-            "\n" +
-            links.join("\n"),
-        );
-      } else
-        await edit(copy.published + " · " + next.length + "/" + words.length);
+        const bot = packOwner(item.name);
+        await edit(summary + "\n\n" + links.join("\n"), {
+          inline_keyboard: [[{ text: "@" + bot, url: "https://t.me/" + bot }]],
+        });
+      } else await edit(summary);
       await tasks.enqueue(
         "publish",
         { ...nextJob, pendingKey: null, items: next, attempt: 0 },

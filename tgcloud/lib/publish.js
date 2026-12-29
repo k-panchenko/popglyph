@@ -1,8 +1,26 @@
 import { render } from "./render.js";
 
+// Pack names are generated below with a hex prefix and Telegram's bot suffix.
+export function packOwner(name) {
+  return name.slice(name.indexOf("_by_") + 4);
+}
+
+function packTitle(name) {
+  return "PopGlyph · @" + packOwner(name);
+}
+
 async function pack(api, name) {
   try {
-    return await api.getStickerSet({ name });
+    const set = await api.getStickerSet({ name });
+    if (set.title === "PopGlyph") {
+      try {
+        await api.setStickerSetTitle({ name, title: packTitle(name) });
+      } catch (error) {
+        if (error.code === 429) throw error;
+        console.warn("pack title update failed", error.code ?? error.name);
+      }
+    }
+    return set;
   } catch (error) {
     if (
       error.code === 400 &&
@@ -67,7 +85,7 @@ export async function publish({ api, kv, InputFile }, uid, word, style) {
     await api.createNewStickerSet({
       user_id: uid,
       name: current,
-      title: "PopGlyph",
+      title: packTitle(current),
       sticker_type: "custom_emoji",
       stickers: [sticker],
     });

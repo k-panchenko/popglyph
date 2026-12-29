@@ -7,6 +7,8 @@ import { parse } from "../tgcloud/lib/request.js";
 import { render, preview } from "../tgcloud/lib/render.js";
 import schema from "../tgcloud/lib/contract.js";
 import { api, kv, tasks } from "./sdk.mjs";
+import { progress } from "../tgcloud/lib/progress.js";
+import messages from "../tgcloud/lib/messages.js";
 
 registerHooks({
   resolve(name, context, next) {
@@ -24,6 +26,16 @@ const json = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const example = json("./example.json");
 const { style } = parse(JSON.stringify(example));
+
+test("localized progress counts confirmed positions only", () => {
+  for (const copy of Object.values(messages)) {
+    const words = ["Go", "Hi", "Go"];
+    assert.match(progress(copy, words, 0), /«Go»\n▱{10}  0% · 0\/3/);
+    assert.ok(progress(copy, words, 0, true).includes(copy.checking));
+    assert.match(progress(copy, words, 1), /«Hi»\n▰{3}▱{7}  33% · 1\/3/);
+    assert.match(progress(copy, words, 3), /3\/3\n▰{10}  100%/);
+  }
+});
 
 test("v1 schema, validation, normalization and byte limit", () => {
   assert.deepEqual(schema, json("../shared/schemas/request.json"));
@@ -146,10 +158,14 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
       }
       return { file_id: String(++uploads), file_unique_id: "upload" + uploads };
     },
-    createNewStickerSet({ name, stickers, sticker_type }) {
+    createNewStickerSet({ name, title, stickers, sticker_type }) {
       assert.ok(name.endsWith("_by_DemoBot"));
+      assert.equal(title, "PopGlyph · @DemoBot");
       assert.equal(sticker_type, "custom_emoji");
-      packs.set(name, { stickers: [sticker(stickers[0].sticker)] });
+      packs.set(name, { title, stickers: [sticker(stickers[0].sticker)] });
+    },
+    setStickerSetTitle({ name, title }) {
+      packs.get(name).title = title;
     },
     addStickerToSet({ name, sticker: item }) {
       packs.get(name).stickers.push(sticker(item.sticker));
@@ -182,6 +198,12 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
     assert.equal(queue.length, 0);
   }
   await drain();
+  assert.ok(sent.some((m) => m.text?.includes("Перевіряю «Так»")));
+  const done = sent.find((m) => m.text?.includes("100%"));
+  assert.deepEqual(done.reply_markup.inline_keyboard[0][0], {
+    text: "@DemoBot",
+    url: "https://t.me/DemoBot",
+  });
   assert.ok(sent.some((m) => m.text?.includes("1/3")));
   assert.ok(sent.some((m) => m.text?.includes("2/3")));
   assert.ok(
@@ -195,9 +217,13 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
     sent.at(-1).entities.map((e) => e.custom_emoji_id),
     ["id1", "id2", "id1"],
   );
+  const firstPack = packs.values().next().value;
+  firstPack.title = "PopGlyph";
   await message(data);
   await drain();
+  assert.equal(firstPack.title, "PopGlyph · @DemoBot");
   assert.equal(uploads, 2);
+  firstPack.title = "My favorites";
   packs
     .values()
     .next()
@@ -225,5 +251,6 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
   await drain();
   assert.equal(uploads, before + 1);
   assert.equal(storage.has("job:42"), false);
+  assert.equal(firstPack.title, "My favorites");
   assert.equal(photos, 4);
 });
