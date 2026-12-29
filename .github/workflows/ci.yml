@@ -18,7 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run verify
       - run: node --test ../serverless/cloud.test.mjs
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: '3.12'
           enable-cache: false
