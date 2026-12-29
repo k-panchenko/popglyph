@@ -30,10 +30,13 @@ const { style } = parse(JSON.stringify(example));
 test("localized progress counts confirmed positions only", () => {
   for (const copy of Object.values(messages)) {
     const words = ["Go", "Hi", "Go"];
-    assert.match(progress(copy, words, 0), /«Go»\n▱{10}  0% · 0\/3/);
     assert.ok(progress(copy, words, 0, true).includes(copy.checking));
-    assert.match(progress(copy, words, 1), /«Hi»\n▰{3}▱{7}  33% · 1\/3/);
-    assert.match(progress(copy, words, 3), /3\/3\n▰{10}  100%/);
+    for (const [count, filled, percent] of [[0, 0, 0], [1, 3, 33], [2, 6, 66], [3, 9, 100]]) {
+      const [stage, bar, label] = progress(copy, words, count).split("\n");
+      assert.ok(stage.includes(words[count] ?? copy.done));
+      assert.equal(bar, "🟩".repeat(filled) + "⬜️".repeat(9 - filled));
+      assert.equal(label, `${percent}% · ${count}/3`);
+    }
   }
 });
 
