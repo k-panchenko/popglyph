@@ -89,11 +89,12 @@ test("transparent 100px PNGs, both fonts, plus multi-row preview", () => {
 
 test("localized private keyboard, rate limit, lost response, repeat, preview and rollover", async () => {
   const user = {
-    from: { id: 42, language_code: "uk-UA" },
+    from: { id: 42, language_code: "uk-UA", first_name: "Іра ✨" },
     chat: { id: 42, type: "private" },
   };
   const data = {
     ...user,
+    from: { ...user.from, username: "test_author" },
     web_app_data: { data: JSON.stringify({ ...example, text: "Так Hi Так" }) },
   };
   const sent = [],
@@ -200,7 +201,13 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
   await drain();
   assert.ok(sent.some((m) => m.text?.includes("Перевіряю «Так»")));
   const done = sent.find((m) => m.text?.includes("100%"));
-  assert.deepEqual(done.reply_markup.inline_keyboard[0][0], {
+  assert.match(done.text, /Автор · @test_author/);
+  const [share, bot] = done.reply_markup.inline_keyboard;
+  assert.equal(share[0].text, "↗️ Поділитися набором");
+  const url = new URL(share[0].url);
+  assert.equal(url.origin + url.pathname, "https://t.me/share/url");
+  assert.deepEqual([...url.searchParams], [["url", done.text.split("\n").at(-1)]]);
+  assert.deepEqual(bot[0], {
     text: "@DemoBot",
     url: "https://t.me/DemoBot",
   });
@@ -252,5 +259,14 @@ test("localized private keyboard, rate limit, lost response, repeat, preview and
   assert.equal(uploads, before + 1);
   assert.equal(storage.has("job:42"), false);
   assert.equal(firstPack.title, "My favorites");
+  const mixed = sent.findLast((m) => m.text?.includes("100%"));
+  assert.match(mixed.text, /Автор · Іра ✨/);
+  const rows = mixed.reply_markup.inline_keyboard;
+  assert.equal(rows.length, 3);
+  const links = mixed.text.split("\n").slice(-2);
+  for (const i of [0, 1]) {
+    assert.equal(rows[i][0].text, "↗️ Поділитися набором " + (i + 1));
+    assert.equal(new URL(rows[i][0].url).searchParams.get("url"), links[i]);
+  }
   assert.equal(photos, 4);
 });

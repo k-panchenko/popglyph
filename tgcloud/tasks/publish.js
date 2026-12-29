@@ -86,8 +86,14 @@ export default async function (job) {
           ...new Set(next.map((i) => "https://t.me/addemoji/" + i.name)),
         ];
         const bot = packOwner(item.name);
-        await edit(summary + "\n\n" + links.join("\n"), {
-          inline_keyboard: [[{ text: "@" + bot, url: "https://t.me/" + bot }]],
+        const author = job.author ? "\n👤 " + copy.author + " · " + job.author : "";
+        const buttons = links.map((link, i) => [{
+          text: "↗️ " + copy.share + (links.length > 1 ? " " + (i + 1) : ""),
+          url: "https://t.me/share/url?url=" + encodeURIComponent(link),
+        }]);
+        buttons.push([{ text: "@" + bot, url: "https://t.me/" + bot }]);
+        await edit(summary + author + "\n\n" + links.join("\n"), {
+          inline_keyboard: buttons,
         });
       } else await edit(summary);
       await tasks.enqueue(

@@ -7,6 +7,8 @@
     "busy": "The bot is busy creating emoji. Please try again shortly.",
     "creating": "Creating",
     "done": "Done",
+    "author": "Created by",
+    "share": "Share pack",
     "preview": "Your emoji in phrase order",
     "failed": "Couldn't finish your request. Try again to reuse any emoji already published.",
     "checking": "Checking"
@@ -19,6 +21,8 @@
     "busy": "Бот создаёт эмодзи. Попробуйте чуть позже.",
     "creating": "Создаю",
     "done": "Готово",
+    "author": "Автор",
+    "share": "Поделиться набором",
     "preview": "Эмодзи в порядке слов во фразе",
     "failed": "Не удалось завершить запрос. Повторите его, уже опубликованные эмодзи сохранятся.",
     "checking": "Проверяю"
@@ -31,6 +35,8 @@
     "busy": "Бот створює емодзі. Спробуйте трохи пізніше.",
     "creating": "Створюю",
     "done": "Готово",
+    "author": "Автор",
+    "share": "Поділитися набором",
     "preview": "Емодзі в порядку слів у фразі",
     "failed": "Не вдалося завершити запит. Повторіть його, уже опубліковані емодзі збережуться.",
     "checking": "Перевіряю"

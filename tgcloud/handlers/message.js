@@ -60,6 +60,9 @@ export default async function (message) {
     });
     await tasks.enqueue("publish", {
       uid,
+      author: message.from.username
+        ? "@" + message.from.username
+        : message.from.first_name?.replace(/\s+/g, " ").trim() || "",
       token,
       lang,
       ...request,
